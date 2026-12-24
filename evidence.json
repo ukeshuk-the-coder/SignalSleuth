@@ -1,0 +1,6 @@
+[
+  {"id":"E1","timestamp":"2026-12-24T15:54:00Z","service":"orders_ingest","kind":"deployment","source":"change_log","text":"Config deployment completed. retry_window changed from 30s to 5s. synthetic example."},
+  {"id":"E2","timestamp":"2026-12-24T15:57:00Z","service":"orders_ingest","kind":"metric","source":"metrics_export","text":"Retry count increased from 2 to 19 per minute. synthetic example."},
+  {"id":"E3","timestamp":"2026-12-24T16:03:00Z","service":"warehouse_load","kind":"data_quality","source":"quality_export","text":"Freshness check failed for orders partition. synthetic example."},
+  {"id":"E4","timestamp":"2026-12-24T12:00:00Z","service":"billing_api","kind":"ticket","source":"ticket_export","text":"Unrelated billing dashboard request. synthetic example."}
+]

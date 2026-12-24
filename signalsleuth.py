@@ -44,7 +44,7 @@ def investigate(signal, evidence):
             disconfirmers.append({"id": record["id"], "source": record["source"],
                                   "reason": "This record is timestamped after the signal onset, so it cannot explain the onset under the supplied timestamps."})
         candidates.append({"candidate_id": record["id"], "candidate": record["text"],
-                           "supporting_citations": [{"id": record["id"], "source": record["source"]}],
+                           "supporting_citations": [] if disconfirmers else [{"id": record["id"], "source": record["source"]}],
                            "would_disprove": ["A verified record showing the change was absent or rolled back before onset.",
                                               "A verified dependency trace showing this event cannot affect the alerting service."],
                            "checked_read_only_evidence": disconfirmers,

@@ -1,5 +1,8 @@
 # SignalSleuth Level 1 prototype
 
+**Team: RouteMind AI**  
+IITM FedEx SMART Center Hackathon · Level 1
+
 SignalSleuth is a local, read-only incident diagnosis proof of concept for the IITM FedEx SMART Center Hackathon. It ranks evidence around an abnormal signal, challenges up to three candidate causes, and labels each candidate `survived` or `rejected` with citations. The overall verdict can be `false alarm` or `not enough evidence`.
 
 ## One-command demo
@@ -12,12 +15,17 @@ python signalsleuth.py demo
 
 The command writes `demo_out/approval_package.json` and prints the sample verdict plus four scenario checks: real fault, misleading recent deploy, false alarm, and missing logs. It exits with status 1 if any scenario check fails.
 
+## Browser preview
+
+Open `index.html` in Chrome or another browser. It is a self-contained local interface with scenario selection, evidence citations, human-review status, and a four-scenario checker. The browser preview uses the same deterministic heuristic rules with bundled synthetic examples; it needs no server or external services.
+
 ## What works
 
 - Reads local JSON evidence and never connects to or changes an external system.
 - Ranks evidence using timestamp proximity and service match.
 - For each top candidate, checks explicit `disproves` references and whether the record is timestamped after the signal.
 - Prints citations for supporting and disconfirming records.
+- Does not label evidence timestamped after the signal as supporting evidence.
 - Produces false-alarm and insufficient-evidence verdicts.
 - Keeps a human approval gate and exposes no write actions.
 
